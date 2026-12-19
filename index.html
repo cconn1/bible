@@ -172,7 +172,7 @@ body.dopen #drawer .in{transform:none;opacity:1}
 .vc small{font-size:13px;font-weight:600;color:var(--tint);text-transform:uppercase;letter-spacing:.05em}.vc .q{font:27px/1.32 var(--serif);margin:10px 0 12px;text-wrap:pretty}.vc b{font-size:15px;color:var(--dim);font-weight:600}
 .vr{display:flex;gap:10px;margin-top:16px}.vr button{flex:1;min-height:46px;border-radius:23px;background:light-dark(#00000012,#ffffff1c);font-weight:600}.vr .p{background:var(--tint);color:light-dark(#ffffff,#000000)}
 .pr{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:14px 0 4px}.pr i{display:block;height:100%;background:var(--tint);border-radius:3px}
-.fc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.fc button{min-height:44px;padding:0 16px;border-radius:22px;background:var(--card);font-weight:500}.fc button:active{background:var(--line)}
+.fc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.fc button{min-height:44px;padding:0 16px;border-radius:22px;background:var(--card);font-weight:500}.fc button:active{background:var(--line)}
 #hp .txt{display:block;margin:-8px 0 22px -12px}#hp .two{margin-top:6px}#hp .row{display:block;width:100%;text-align:left;min-height:56px;padding:14px 18px;border-radius:18px;background:var(--card);margin-bottom:22px;font-weight:600}#hp .row small{display:block;color:var(--dim);font-weight:500;font-size:14px}
 .pl>button b{display:block;font-size:17px;font-weight:600}.pl>button small{margin-top:2px}
 #pbar{position:fixed;top:calc(var(--top) + 72px);left:50%;transform:translateX(-50%);min-height:44px;padding:0 18px;border-radius:22px;font-size:15px;font-weight:600;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s,background-color .3s;color:var(--dim)}
@@ -547,7 +547,7 @@ function drawHome(){newDay();const v=votd(),k=v?.k,kids=[el('p','hd',new Date().
  else{const c=el('div','card'),b=el('button','fill','Browse plans');b.onclick=showPlans;c.append(el('strong','','Start a reading plan'),el('p','sub','Who Is Jesus, the Gospel of John, a Psalm a day, and more. Scripture only.'),b);kids.push(c)}
  {const b=el('button','txt',live.length?'All plans':'');if(live.length){b.onclick=showPlans;kids.push(b)}}
  const cr=S.place&&fromKey(S.place.r);if(cr){const b=el('button','row');b.append(el('span','','Continue reading'),el('small','',cr.ref));b.onclick=()=>go(S.place.r);kids.push(b)}
- kids.push(el('h3','','How are you feeling?'));const fc=el('div','fc');for(const f of FEELS){const b=el('button','',f);b.onclick=()=>feel(f);fc.append(b)}kids.push(fc,el('p','hint',CRISIS));
+ kids.push(el('h3','','How are you feeling?'));const fc=el('div','fc');for(const f of FEELS){const b=el('button','',f);b.onclick=()=>feel(f);fc.append(b)}kids.push(fc);
  const st=streak(),s=el('div','card two');for(const[n,l]of[[S.n.toLocaleString(),'verses today'],[Math.ceil(left()/60)+' min','left now'],[st+(st===1?' day':' days'),'streak']]){const x=el('div');x.append(el('div','big',n),l);s.append(x)}kids.push(s);
  $('hp').replaceChildren(...kids)}
 (async()=>{try{
