@@ -21,7 +21,7 @@
 #rest h2{margin:0;font:500 34px/1.1 var(--serif);letter-spacing:-.015em;text-wrap:balance}#rest p{margin:0;max-width:30ch;color:var(--dim);font-size:17px}#rest .fill{max-width:280px;margin-top:22px}
 .rfl{width:52px;height:78px;margin-bottom:14px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='20 4 60 90'%3E%3Cpath d='M50 6C62 22 80 38 78 60C76 80 64 92 50 92C36 92 22 82 22 62C22 48 30 38 36 28C38 38 42 44 46 46C50 34 52 20 50 6Z'/%3E%3C/svg%3E") center bottom/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='20 4 60 90'%3E%3Cpath d='M50 6C62 22 80 38 78 60C76 80 64 92 50 92C36 92 22 82 22 62C22 48 30 38 36 28C38 38 42 44 46 46C50 34 52 20 50 6Z'/%3E%3C/svg%3E") center bottom/contain no-repeat;background:var(--sun);transform-origin:50% 100%;animation:flick 1.7s ease-in-out infinite alternate}
 #shc{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 0 0 .5px var(--line)}
-#mtext{font:500 26px/1.5 var(--serif);margin:6px 4px 22px}#mtext .hid{color:var(--tint);cursor:pointer}#mtext .peek{color:var(--dim)}#mtext .miss{color:var(--tint);text-decoration:underline;text-underline-offset:5px}#mchips button{padding:10px 16px;text-align:left;font:500 18px/1.35 var(--serif)}#mem [hidden]{display:none}
+#mtext{font:500 26px/1.5 var(--serif);margin:6px 4px 22px}#mtext .hid{color:var(--tint);cursor:pointer}#mtext .peek{color:var(--dim)}#mtext .miss{color:var(--tint);text-decoration:underline;text-underline-offset:5px}#mchips button{padding:10px 16px;text-align:left;font:500 18px/1.35 var(--serif)}#mem [hidden]{display:none}#magain{background:var(--card);color:var(--ink)}#pb .vs>button{padding-right:18px}#pb .vs>button::after{display:none}.vs sup{color:var(--dim);margin-right:6px;font-size:12px}.vs .on sup{color:inherit}.stk{position:sticky;bottom:0;margin:12px 0 0;box-shadow:0 0 0 6px var(--bg)}
 input[type=time]{flex:1;font-size:17px;border:0;border-radius:14px;background:var(--bg);color:var(--ink);padding:0 14px;min-height:48px;-webkit-appearance:none;appearance:none}
 @media(prefers-reduced-motion:reduce){.rfl{animation:none}}
 
@@ -209,7 +209,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:2
 <dialog id="note" class="short" aria-labelledby="nt"><div class="dh"><i class="grab"></i><h2 id="nt"></h2><button data-x>Cancel</button></div><div class="body"><textarea id="ntext" aria-label="Your note" placeholder="What stands out to you?" maxlength="5000"></textarea><button class="fill" id="nsave">Save note</button></div></dialog>
 <dialog id="coll" class="short" aria-labelledby="lh"><div class="dh"><i class="grab"></i><h2 id="lh">Collections</h2><button data-x>Done</button></div><div class="body"><p class="hint" id="lref" style="margin-top:0"></p><div id="lb"></div><form id="lf" class="line"><input id="lname" type="text" maxlength="40" placeholder="New collection" aria-label="New collection name" autocomplete="off"><button class="fill">Add</button></form></div></dialog>
 <dialog id="shr" class="short" aria-labelledby="shh"><div class="dh"><i class="grab"></i><h2 id="shh">Share</h2><button data-x>Done</button></div><div class="body"><canvas id="shc" width="1080" height="1350" aria-label="Verse image preview"></canvas><button class="fill" id="shimg">Share image</button><div style="height:18px"></div><div class="list"><button id="copy">Copy text</button><button id="memb">Memorize this verse</button></div></div></dialog>
-<dialog id="mem" class="short" aria-labelledby="mh"><div class="dh"><i class="grab"></i><h2 id="mh"></h2><button data-x>Done</button></div><div class="body"><div class="seg" id="mmode" role="group" aria-label="Memorize mode"><button data-m="blanks">Blanks</button><button data-m="letters">Letters</button><button data-m="order">Order</button><button data-m="type">Type</button></div><p class="hint" id="mhint" aria-live="polite"></p><div class="line" id="mline"><input id="mtype" type="text" placeholder="First letter of each word" aria-label="First letter of each word" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></div><p id="mtext"></p><div class="fc" id="mchips"></div><div class="seg" id="mbtns" style="grid-template-columns:1fr 1fr"><button id="mhide">Hide more</button><button id="mshow">Show all</button></div><button class="fill" id="magain">Start over</button></div></dialog>
+<dialog id="mem" class="short" aria-labelledby="mh"><div class="dh"><i class="grab"></i><h2 id="mh"></h2><button data-x>Done</button></div><div class="body"><div class="seg" id="mmode" role="group" aria-label="Memorize mode"><button data-m="blanks">Blanks</button><button data-m="letters">Letters</button><button data-m="order">Order</button><button data-m="type">Type</button></div><p class="hint" id="msec" style="margin-bottom:0" hidden></p><p class="hint" id="mhint" aria-live="polite"></p><div class="line" id="mline"><input id="mtype" type="text" placeholder="First letter of each word" aria-label="First letter of each word" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></div><p id="mtext"></p><div class="fc" id="mchips"></div><div class="seg" id="mbtns" style="grid-template-columns:1fr 1fr"><button id="mhide">Hide more</button><button id="mshow">Show all</button></div><button class="fill" id="magain">Start over</button><button class="fill" id="mknow" hidden></button></div></dialog>
 <dialog id="rest" aria-labelledby="rsth"><div class="rfl" aria-hidden="true"></div><h2 id="rsth">A good place to stop</h2><p id="rstp"></p><button class="fill" id="rdone">Done for now</button><button class="txt" id="rkeep">Keep reading</button></dialog>
 <dialog id="stop" aria-labelledby="sth"><div id="sg"></div><h2 id="sth">Time to stop scrolling</h2><p id="stp"></p><button class="txt" id="more">5 more minutes</button></dialog>
 <dialog id="hello" class="short" aria-labelledby="hlh"><div class="dh"><i class="grab"></i><h2 id="hlh">What’s your name?</h2><button data-x>Skip</button></div><div class="body"><p class="hint" style="margin-top:0">Lumen uses it to greet you. It stays on this device.</p><form id="hlf" class="line"><input id="hln" type="text" maxlength="40" placeholder="Your name" aria-label="Your name" autocomplete="given-name" autocapitalize="words" enterkeyhint="done"><button class="fill">Save</button></form></div></dialog>
@@ -276,7 +276,7 @@ async function cloud(){try{
  },()=>{live=false;syncText('Sync is unavailable right now. Saved verses are kept on this device.')})}catch(e){}}
 addEventListener('visibilitychange',()=>{if(document.hidden)flush()});setInterval(flush,15000);
 // Backup: export / import saved verses, notes and collections as a small file.
-$('exp').onclick=async()=>{const f=new File([JSON.stringify({app:'swipe-bible',v:1,m:S.m,c:S.c,p:S.p||{},dl:S.dl||[]},null,1)],'bible-backup-'+new Date().toLocaleDateString('en-CA')+'.json',{type:'application/json'});
+$('exp').onclick=async()=>{const f=new File([JSON.stringify({app:'swipe-bible',v:1,m:S.m,c:S.c,p:S.p||{},dl:S.dl||[],mz:S.mz||{}},null,1)],'bible-backup-'+new Date().toLocaleDateString('en-CA')+'.json',{type:'application/json'});
  try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Backup saved')};
 $('imp').onclick=()=>$('impf').click();
@@ -285,6 +285,7 @@ $('impf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
   for(const[k,v]of Object.entries(d.m))if(/^\d+(-\d+){2,3}$/.test(k)&&(!S.m[k]||(v.t||0)>S.m[k].t)){S.m[k]={h:v.h?1:0,n:String(v.n||''),c:Array.isArray(v.c)?v.c.map(String):[],t:v.t||0};n++}
   for(const[k,v]of Object.entries(d.c))if(/^c-\w+$/.test(k)&&(!S.c[k]||(v.t||0)>S.c[k].t)){S.c[k]={name:String(v.name||'').slice(0,40),x:v.x?1:0,t:v.t||0};n++}
   for(const[k,v]of Object.entries(d.p||{}))if(PLANS.some(x=>x.id===k)&&(!S.p?.[k]||(v.t||0)>S.p[k].t)){(S.p=S.p||{})[k]={s:String(v.s||''),d:(Array.isArray(v.d)?v.d:[]).map(Number).filter(Number.isInteger),t:v.t||0};n++}
+  for(const[k,v]of Object.entries(d.mz||{}))if(/^\d+(-\d+){3}$/.test(k)&&mzSecs(k,0).length&&(!S.mz?.[k]||(v.t||0)>S.mz[k].t)){(S.mz=S.mz||{})[k]={n:[3,6].includes(v.n)?v.n:0,d:(Array.isArray(v.d)?v.d:[]).map(String).filter(y=>/^\d+-\d+$/.test(y)),t:+v.t||0};n++}
   S.dl=[...new Set([...(S.dl||[]),...(Array.isArray(d.dl)?d.dl.map(String):[])])].sort().slice(-400);
   keep();marks();if($('saved').open)drawSaved();toast(n?'Imported '+n+' items':'Nothing new in that file')}catch(x){toast("That isn't a Bible backup file")}};
 navigator.storage?.persist?.().catch(()=>{});
@@ -439,8 +440,8 @@ $('tabs').onclick=e=>{const t=e.target.closest('button')?.dataset.t;if(t==='disc
 // Menu drawer: swipe left and the screen slides aside, revealing the menu behind it.
 const scr=$('screen'),drw=$('drawer'),inn=drw.querySelector('.in'),W=()=>Math.min(300,innerWidth*.8);
 let sw=null,isOpen=false,pr=0;
-const ICON={home:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>',plans:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/>',read:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 9h6M9 13h6"/>',books:'<path d="M12 7c-2-2-5-2-8-2v13c3 0 6 0 8 2 2-2 5-2 8-2V5c-3 0-6 0-8 2v13"/>',disc:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5Z"/>',topics:'<path d="M4 7h16M4 12h16M4 17h10"/>',find:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',saved:'<path d="M6 4h12v16l-6-4-6 4Z"/>',set:'<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>'};
-const ROWS=[['home','Today',()=>goTab('home')],['read','Read',()=>goTab('read')],['books','Books',()=>{goTab('read');pickBooks()}],['disc','Discover',()=>goTab('disc')],['topics','Feelings and topics',()=>{goTab('disc');pickTopic()}],['plans','Plans',()=>showPlans()],['find','Search',()=>goTab('find')],['saved','Saved',()=>goTab('saved')],['set','Reading settings',()=>$('aa').onclick()]];
+const ICON={home:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>',plans:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/>',read:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 9h6M9 13h6"/>',books:'<path d="M12 7c-2-2-5-2-8-2v13c3 0 6 0 8 2 2-2 5-2 8-2V5c-3 0-6 0-8 2v13"/>',disc:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5Z"/>',topics:'<path d="M4 7h16M4 12h16M4 17h10"/>',mem:'<path d="M4 7h16M4 12h5M15 12h5M4 17h9M17 17h3"/>',find:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',saved:'<path d="M6 4h12v16l-6-4-6 4Z"/>',set:'<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>'};
+const ROWS=[['home','Today',()=>goTab('home')],['read','Read',()=>goTab('read')],['books','Books',()=>{goTab('read');pickBooks()}],['disc','Discover',()=>goTab('disc')],['topics','Feelings and topics',()=>{goTab('disc');pickTopic()}],['plans','Plans',()=>showPlans()],['mem','Memorize',()=>showMem()],['find','Search',()=>goTab('find')],['saved','Saved',()=>goTab('saved')],['set','Reading settings',()=>$('aa').onclick()]];
 ROWS.forEach(([k,t,f],i)=>{const b=el('button','mi');b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;b.append(el('span','',t));b.onclick=()=>{setDrawer(false);setTimeout(f,i===ROWS.length-1?60:0)};$(i<ROWS.length-1?'mlist':'mset').append(b)});
 const clearDrag=()=>{for(const[e,p]of[[scr,['transition','transform','borderRadius','boxShadow']],[inn,['transition','transform','opacity']]])p.forEach(k=>e.style[k]='');document.body.classList.remove('ddrag')};
 function setDrawer(on){isOpen=on;clearDrag();document.body.classList.toggle('dopen',on);scr.classList.toggle('open',on);drw.toggleAttribute('inert',!on);
@@ -500,23 +501,24 @@ const MH={blanks:'Hide a few words at a time and say the verse aloud. Tap a blan
 let mw=[],mh=new Set(),mm='blanks',mi=0,bad=0,miss=new Set(),mp=[],ml=0;
 const first=w=>(w.match(/\p{L}/u)||[''])[0].normalize('NFD')[0]?.toLowerCase()||'';
 const mask=(w,u)=>w.replace(/\p{L}+(?:[’'-]\p{L}+)*/gu,x=>x[0]+(u?'_'.repeat(Math.min(8,x.length-1)):''));
-// Phrases end at punctuation or a set length, so a verse gives at most about 16; 8 words or fewer are ordered one by one.
-function phrases(w){const n=Math.ceil(w.length/8),out=[];let c=[];for(const x of w){c.push(x);if(c.length>=n||c.length>=n/2&&/[,.;:!?—][”’"]*$/.test(x)){out.push(c.join(' '));c=[]}}if(c.length)out.push(c.join(' '));return out}
+// Phrases end at punctuation or a set length; 8 words or fewer are ordered one by one. Long passages show 13 phrases at a time.
+function phrases(w){const n=Math.min(12,Math.ceil(w.length/8)),out=[];let c=[];for(const x of w){c.push(x);if(c.length>=n||c.length>=n/2&&/[,.;:!?—][”’"]*$/.test(x)){out.push(c.join(' '));c=[]}}if(c.length)out.push(c.join(' '));return out}
 function memSkip(){while(mi<mw.length&&!first(mw[mi]))mi++}
 function memStart(m){mm=MH[m]?m:'blanks';mi=bad=ml=0;miss=new Set();mh=new Set(mm==='letters'?mw.keys():[]);$('mtype').value='';$('mhint').textContent=MH[mm];
  $('mmode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mm));
  $('mbtns').hidden=mm!=='blanks';$('magain').hidden=mm==='blanks';$('magain').textContent=mm==='letters'?'Hide again':'Start over';$('mline').hidden=mm!=='type';$('mchips').hidden=mm!=='order';
  if(mm==='type')memSkip();
- if(mm==='order'){mp=phrases(mw);const a=[...mp];for(let j=a.length-1;j>0;j--){const k=Math.random()*(j+1)|0;[a[j],a[k]]=[a[k],a[j]]}if(a.every((x,i)=>x===mp[i]))a.push(a.shift());
-  $('mchips').replaceChildren(...a.map(t=>{const b=el('button','',t);b.onclick=()=>memTap(b,t);return b}))}
+ if(mm==='order'){mp=phrases(mw);memChips()}
  memDraw()}
+function memChips(){const w=mp.slice(mi,mi+13),a=[...w];for(let j=a.length-1;j>0;j--){const k=Math.random()*(j+1)|0;[a[j],a[k]]=[a[k],a[j]]}if(a.every((x,i)=>x===w[i]))a.push(a.shift());
+  $('mchips').replaceChildren(...a.map(t=>{const b=el('button','',t);b.onclick=()=>memTap(b,t);return b}))}
 function memDraw(){const p=$('mtext');p.replaceChildren();
  if(mm==='order'){p.textContent=mp.slice(0,mi).join(' ');return}
  mw.forEach((w,i)=>{if(mm==='type'){if(i<mi)p.append(el('span',miss.has(i)?'miss':'',w),' ');else if(i===mi)p.append(el('span','hid','____'));return}
   const h=mh.has(i),s=el('span',h?'hid':'',h?mask(w,mm==='blanks'):w);if(h)s.onclick=()=>{s.textContent=w;s.className='peek'};p.append(s,' ')})}
 const shake=e=>{if(!calm())e.animate([0,-6,6,-4,4,0].map(x=>({transform:`translateX(${x}px)`})),{duration:300})};
 function memTap(b,t){if(t!==mp[mi]){bad++;shake(b);$('mhint').textContent='Not yet. Try another phrase.';return}
- b.remove();mi++;memDraw();$('mhint').textContent=mi<mp.length?MH.order:bad?`Done, with ${bad} wrong ${bad===1?'tap':'taps'}.`:'Perfect. Every phrase in order.'}
+ b.remove();mi++;memDraw();if(!$('mchips').children.length)memChips();$('mhint').textContent=mi<mp.length?MH.order:bad?`Done, with ${bad} wrong ${bad===1?'tap':'taps'}.`:'Perfect. Every phrase in order.'}
 function memKey(c){if(mi>=mw.length)return;const ok=c.normalize('NFD')[0].toLowerCase()===first(mw[mi]);
  if(!ok&&++bad<2){shake($('mline'));$('mhint').textContent='Not that one. Try once more.';return}
  if(!ok)miss.add(mi);bad=0;mi++;memSkip();memDraw();$('mhint').textContent=MH.type;
@@ -526,7 +528,49 @@ function memKey(c){if(mi>=mw.length)return;const ok=c.normalize('NFD')[0].toLowe
 $('mtype').oninput=()=>{const v=$('mtype').value,c=v.slice(ml).match(/\p{L}/u);ml=v.length;if(c)memKey(c[0])};
 $('mmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mm=b.dataset.m;keep();memStart(S.mm);if(mm==='type')$('mtype').focus()};
 $('magain').onclick=()=>{memStart(mm);if(mm==='type')$('mtype').focus()};
-$('memb').onclick=()=>{const x=item(cur);$('mh').textContent=x.ref;mw=x.text.trim().split(/\s+/);memStart(S.mm);$('shr').close();setTimeout(()=>show('mem'),60)};
+function memOpen(x){$('mh').textContent=x.ref;mw=x.text.trim().split(/\s+/);memStart(S.mm);$('mem').querySelector('.body').scrollTop=0;show('mem')}
+$('memb').onclick=()=>{const x=item(cur);mzId='';$('msec').hidden=$('mknow').hidden=true;$('shr').close();setTimeout(()=>memOpen(x),60)};
+// Memorize menu. S.mz[id]={n,d,t}: id is book-chapter-from-to (0 = all of it), n is verses per section (0 = whole chapter), d is known verses as chapter-verse.
+let mzId='';
+const mzName=id=>{const[b,c,v,e]=id.split('-').map(Number);return!c?(b===18?'Psalms':BOOKS[b]):!v?`${BOOKS[b]} ${c}`:ref([b,c],v,e)};
+const mzSecs=(id,n)=>{const[b,c,v,e]=id.split('-').map(Number);return C.filter(x=>x[0]===b&&(!c||x[1]===c)).flatMap(x=>{const a=x[2].map((t,i)=>t?i+1:0).filter(i=>i&&(!v||i>=v&&i<=e)),k=n?Math.max(1,Math.round(a.length/n)):1;
+ return a.length?Array.from({length:k},(_,i)=>{const p=a.slice(Math.floor(i*a.length/k),Math.floor((i+1)*a.length/k));return{k:`${b}-${x[1]}-${p[0]}-${p.at(-1)}`,vs:p.map(y=>x[1]+'-'+y)}}):[]})};
+const mzDone=(id,s)=>s.vs.every(y=>S.mz[id].d.includes(y));
+const back=(t,f)=>{$('pback').textContent=t;$('pback').onclick=f;$('pback').hidden=false};
+const plural=(n,w)=>`${n.toLocaleString()} ${w}${n===1?'':'s'}`;
+function showMem(){$('pt').textContent='Memorize';$('pback').hidden=true;const ids=Object.keys(S.mz||{}).filter(id=>mzSecs(id,0).length).sort((a,b)=>S.mz[b].t-S.mz[a].t),l=el('div','list pl');
+ for(const id of ids){const a=mzSecs(id,S.mz[id].n),d=a.filter(s=>mzDone(id,s)).length,x=el('button');x.append(el('b','',mzName(id)),el('small','',d===a.length?'Learned':a.length===1?'Learning':`${d} of ${a.length} sections learned`));x.onclick=()=>mzPage(id);l.append(x)}
+ const add=el('button','fill','Choose something to memorize');add.onclick=mzBooks;
+ $('pb').replaceChildren(...(ids.length?[l]:[el('p','hint','Pick a book, a chapter or a few verses. Lumen can break longer passages into small sections and keep track of what you know.')]),add);$('pb').scrollTop=0;show('pick')}
+function mzBooks(){$('pt').textContent='Choose';back('Back',showMem);const l=el('div','list');BOOKS.forEach((n,i)=>{const x=el('button','',i===18?'Psalms':n);x.onclick=()=>mzBook(i);l.append(x)});$('pb').replaceChildren(l);$('pb').scrollTop=0}
+function mzBook(b){$('pt').textContent=b===18?'Psalms':BOOKS[b];back('Books',mzBooks);const g=el('div','nums'),all=el('button','fill','Memorize the whole book');all.style.marginBottom='18px';all.onclick=()=>mzAdd(b+'-0-0-0');
+ for(const c of C.filter(c=>c[0]===b)){const n=el('button','',c[1]);n.setAttribute('aria-label','Chapter '+c[1]);n.onclick=()=>mzVerses(c);g.append(n)}
+ $('pb').replaceChildren(all,el('h3','','Or pick a chapter'),g);$('pb').scrollTop=0}
+function mzVerses(c){$('pt').textContent=BOOKS[c[0]]+' '+c[1];back('Chapters',()=>mzBook(c[0]));let a=0,z=0;const l=el('div','list vs'),go1=el('button','fill stk'),bs=[];
+ const draw=()=>{bs.forEach(([b,v])=>{const on=a&&v>=a&&v<=z;b.className=on?'on':'';b.setAttribute('aria-pressed',!!on)});go1.textContent=a?'Memorize '+ref(c,a,z):'Memorize the whole chapter'};
+ c[2].forEach((t,i)=>{if(!t)return;const v=i+1,b=el('button');b.append(el('sup','',v),t);b.onclick=()=>{if(a&&a===z&&v!==a){z=Math.max(a,v);a=Math.min(a,v)}else if(a===v&&z===v)a=z=0;else a=z=v;draw()};bs.push([b,v]);l.append(b)});
+ go1.onclick=()=>mzAdd([c[0],c[1],a,z].join('-'));draw();$('pb').replaceChildren(el('p','hint','Tap a verse. Tap a second one to select everything between them.'),l,go1);$('pb').scrollTop=0}
+function mzAdd(id){if(S.mz?.[id])return mzPage(id);if(mzSecs(id,0).reduce((n,s)=>n+s.vs.length,0)>3)return mzSplit(id);mzSet(id,0);mzPage(id);mzGo(id,0)}
+function mzSet(id,n){S.mz=S.mz||{};S.mz[id]={n,d:S.mz[id]?.d||[],t:Date.now()};keep()}
+function mzSplit(id){const ch=mzSecs(id,0),n=ch.reduce((n,s)=>n+s.vs.length,0),l=el('div','list pl'),had=S.mz?.[id];$('pt').textContent=mzName(id);had?back('Back',()=>mzPage(id)):back('Books',mzBooks);
+ const opt=(t,k,d)=>{const x=el('button');x.append(el('b','',t),el('small','',d));x.onclick=()=>{mzSet(id,k);mzPage(id)};l.append(x)};
+ let last=ch.length;for(const[t,k]of[['Short sections',3],['Longer sections',6]]){const m=mzSecs(id,k).length;if(m>ch.length&&m!==last){opt(t,k,`${plural(m,'section')} of about ${k===3?'2 to 4':'5 to 8'} verses`);last=m}}
+ ch.length>1?opt('One chapter at a time',0,plural(ch.length,'section')):opt('All at once',0,'Keep it as one piece');
+ $('pb').replaceChildren(el('p','hint',`That’s ${plural(n,'verse')}. Want to break it into sections? Smaller pieces are easier to memorize, and you can change this later.`),l);$('pb').scrollTop=0}
+function mzPage(id){const z=S.mz[id],a=mzSecs(id,z.n),d=a.map(s=>mzDone(id,s)),nx=d.indexOf(false),n=d.filter(Boolean).length;$('pt').textContent=mzName(id);back('Memorize',showMem);
+ const go1=el('button','fill',nx<0?'Practice again':(n?'Continue with ':'Start with ')+fromKey(a[nx].k).ref);go1.onclick=()=>mzGo(id,Math.max(0,nx));
+ const bar=el('div','pr'),f=el('i');f.style.width=n/a.length*100+'%';bar.append(f);
+ const l=el('div','list vs');a.forEach((s,i)=>{const x=el('button','tick'),t=fromKey(s.k);x.append(el('span','',t.ref),el('b','',d[i]?'✓':''));if(d[i])x.setAttribute('aria-label',t.ref+', learned');x.onclick=()=>mzGo(id,i);l.append(x)});l.style.marginTop='18px';
+ const del=el('button','txt','Remove');del.onclick=()=>{if(!del.dataset.sure){del.dataset.sure=1;del.textContent='Tap again to remove';setTimeout(()=>{delete del.dataset.sure;del.textContent='Remove'},3000);return}delete S.mz[id];keep();showMem()};
+ const kids=[el('p','hint',nx<0?'You’ve learned all of it.':`${n} of ${plural(a.length,'section')} learned`),bar,go1,l];
+ if(mzSecs(id,3).length>1){const c=el('button','txt','Change section size');c.onclick=()=>mzSplit(id);kids.push(c)}
+ $('pb').replaceChildren(...kids,del);$('pb').scrollTop=0;show('pick')}
+function mzGo(id,i){const a=mzSecs(id,S.mz[id].n),s=a[i],on=mzDone(id,s);mzId=id;S.mz[id].t=Date.now();keep();
+ $('msec').hidden=a.length<2;$('msec').textContent=`Section ${i+1} of ${a.length} in ${mzName(id)}`;const b=$('mknow');b.hidden=false;b.textContent=on?'I need more practice':'I know this';
+ b.onclick=()=>{const z=S.mz[id];z.d=on?z.d.filter(y=>!s.vs.includes(y)):[...new Set([...z.d,...s.vs])];z.t=Date.now();keep();if(on)return mzGo(id,i);
+  const d=a.map(s=>mzDone(id,s)),nx=d.indexOf(false,i)<0?d.indexOf(false):d.indexOf(false,i);nx<0?$('mem').close():mzGo(id,nx)};
+ memOpen(fromKey(s.k))}
+$('mem').addEventListener('close',()=>{if(mzId&&S.mz?.[mzId]&&$('pick').open)mzPage(mzId)});
 $('mhide').onclick=()=>{const open=mw.map((_,i)=>i).filter(i=>!mh.has(i));if(!open.length){$('mhint').textContent='All hidden. Say it from memory.';return}for(let k=Math.max(1,Math.ceil(mw.length/4));k>0&&open.length;k--)mh.add(open.splice(Math.random()*open.length|0,1)[0]);memDraw()};
 $('mshow').onclick=()=>memStart('blanks');
 function restOpen(x){stopSay();$('rstp').textContent=`You finished ${BOOKS[x.ch[0]]} ${x.ch[1]}. Your place is saved.`;show('rest')}
