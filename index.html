@@ -15,7 +15,7 @@
 :root{color-scheme:light dark;--paper:light-dark(#faf9f5,#262624);--ink:light-dark(#141413,#faf9f5);--bg:light-dark(#f0eee6,#1f1e1d);--card:light-dark(#ffffff,#30302e);--dim:light-dark(#6b6a63,#a6a39a);--line:light-dark(#e3e0d6,#3d3c38);--tint:light-dark(#c15f3c,#d97757);--sun:light-dark(#c96442,#d97757);--hl:light-dark(#c964422e,#d9775740);--ui:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;--serif:ui-serif,"New York",Georgia,serif;--spring:linear(0,.22 8%,.63 18%,.93 28%,1.06 38%,1.08 45%,1.03 58%,.995 72%,1);--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
 :root[data-theme=light]{color-scheme:light}
 .wj{color:light-dark(#b3261e,#f28b82)}.tgl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}select{flex:1;min-width:0;font-size:16px;border:0;border-radius:14px;background:var(--bg);color:var(--ink);padding:0 12px;min-height:48px}
-#say[aria-pressed=true]{color:var(--tint)}#acts .round{width:50px!important}
+#say[aria-pressed=true]{color:var(--tint)}
 .endc{margin-top:40px;display:flex;align-items:center;flex-wrap:wrap;gap:12px 14px;color:var(--dim);font:15px/1.3 var(--ui)}.endc .fin{min-height:42px;padding:0 18px;border-radius:21px;background:var(--card);color:var(--tint);font-weight:600}
 #rest{width:100%;height:100%;border-radius:0!important;margin:0;background:var(--paper);align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px}#rest::backdrop{background:var(--paper)}
 #rest h2{margin:0;font:500 34px/1.1 var(--serif);letter-spacing:-.015em;text-wrap:balance}#rest p{margin:0;max-width:30ch;color:var(--dim);font-size:17px}#rest .fill{max-width:280px;margin-top:22px}
@@ -52,7 +52,7 @@ button,input,textarea{font:inherit;color:inherit}button{border:0;background:none
 #feed.back{transition:transform .6s var(--spring),opacity .25s}
 #tip{position:fixed;top:calc(var(--top) + 84px);left:0;right:0;text-align:center;color:var(--dim);font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
 #feed::-webkit-scrollbar{display:none}
-.v{height:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:calc(var(--top) + 84px) max(26px,calc(50vw - 310px)) calc(var(--bot) + 186px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.v{height:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:calc(var(--top) + 84px) max(26px,calc(50vw - 310px)) calc(var(--bot) + 140px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .v p{margin:0;font:500 1em/1.34 var(--serif);letter-spacing:-.008em;text-wrap:pretty;user-select:text;-webkit-user-select:text}
 .v b{display:block;margin-top:18px;font:400 15px/1.3 var(--ui);color:var(--dim)}
 /* Verses ease in and out with the finger where the browser supports scroll-driven motion. */
@@ -68,16 +68,15 @@ button,input,textarea{font:inherit;color:inherit}button{border:0;background:none
 <style>
 .glass{background:light-dark(#ffffffd9,#30302ed9);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
 #head,#acts,#tabs{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
-.ui #head,.ui #acts,.ui #tabs{opacity:1;visibility:visible}.ui #hz{bottom:calc(var(--bot) + 160px);height:50%}.ui #hint{bottom:calc(var(--bot) + 178px)}
+.ui #head,.ui #acts,.ui #tabs{opacity:1;visibility:visible}.ui #hz{bottom:calc(var(--bot) + 100px);height:55%}.ui #hint{bottom:calc(var(--bot) + 118px)}
 #head{position:fixed;top:calc(var(--top) + 12px);left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 max(16px,calc(50vw - 320px));pointer-events:none}
 #head>*{pointer-events:auto}
 #where{min-height:48px;border-radius:24px;padding:5px 20px;text-align:left;line-height:1.2}
 #where strong{display:block;font-size:16px;font-weight:600}#where span{font-size:13px;color:var(--dim)}#where{padding-left:10px}
 .round{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:600}
 .round svg,#tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#acts{position:fixed;bottom:calc(var(--bot) + 98px);left:0;right:0;display:flex;justify-content:center;gap:14px;pointer-events:none}
-#acts button{pointer-events:auto}.round,#where{transition:transform .5s var(--spring)}.round:active{transform:scale(.86);transition-duration:.1s}#where:active{transform:scale(.95);transition-duration:.1s}
-#save[aria-pressed=true]{color:var(--tint)}#save[aria-pressed=true] svg{fill:currentColor}#noteb.on svg{fill:light-dark(#00000033,#ffffff4d)}
+.round,#where{transition:transform .5s var(--spring)}.round:active{transform:scale(.86);transition-duration:.1s}#where:active{transform:scale(.95);transition-duration:.1s}
+#save[aria-pressed=true]{color:var(--tint)}#save[aria-pressed=true] svg{fill:currentColor}
 #tabs{position:fixed;bottom:calc(var(--bot) + 16px);left:50%;transform:translateX(-50%);display:flex;width:min(360px,calc(100vw - 32px));border-radius:33px;padding:4px}
 #tabs button{flex:1;min-height:56px;border-radius:29px;font-size:13px;font-weight:500;display:grid;place-items:center;align-content:center;gap:1px;padding:0}
 #tabs::before{content:"";position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/4);border-radius:29px;background:light-dark(#00000017,#ffffff26);transform:translateX(calc(var(--i,0)*100%));transition:transform .55s var(--spring)}#tabs button{position:relative}
@@ -92,14 +91,11 @@ button,input,textarea{font:inherit;color:inherit}button{border:0;background:none
 #appr button{display:grid;place-items:center}#appr svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <header id="head"><button id="where" class="glass" aria-haspopup="dialog"><span class="wh"><strong id="wt">Genesis 1</strong><span id="ws">Verse 1 of 31</span></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.500L6 6l4.500-4.500"/></svg></button>
-<div id="right" class="glass" hidden><button id="time" aria-label="Time left"><span id="tg"></span></button><button id="aa" class="round" aria-label="Text size and progress">Aa</button></div></header>
-<div id="acts" class="glass" role="group" aria-label="Verse actions">
+<div id="right" class="glass" hidden><button id="time" aria-label="Time left"><span id="tg"></span></button><button id="aa" class="round" aria-label="Text size and progress">Aa</button></div><div id="acts" class="glass" role="group" aria-label="Verse actions">
 <button id="save" class="round" aria-label="Save verse" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.3A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.3C20 15 12 20 12 20Z"/></svg></button>
-<button id="noteb" class="round" aria-label="Write a note"><svg viewBox="0 0 24 24"><path d="M5 19l1-4L16.500 4.500l3 3L9 18Z"/><path d="M14 7l3 3"/></svg></button>
-<button id="collb" class="round" aria-label="Add to a collection"><svg viewBox="0 0 24 24"><path d="M4 18V7a2 2 0 0 1 2-2h3.500l2 2.500H18a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M12 11v5M9.500 13.500h5"/></svg></button>
 <button id="say" class="round" aria-label="Listen" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.700 7.700 0 0 1 0 11"/></svg></button>
-<button id="ctx" class="round" aria-label="Read the whole chapter"><svg viewBox="0 0 24 24"><path d="M12 7c-2-2-5-2-8-2v13c3 0 6 0 8 2 2-2 5-2 8-2V5c-3 0-6 0-8 2v13"/></svg></button>
-<button id="moreb" class="round" aria-label="Share and more"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/></svg></button></div>
+<button id="moreb" class="round" aria-label="Share and more"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/></svg></button></div></header>
+
 <nav id="tabs" aria-label="Sections"><div class="bar glass"><button data-t="home"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>Today</button><button data-t="read" aria-current="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 9h6M9 13h6"/></svg>Read</button><button data-t="disc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5Z"/></svg>Discover</button><button data-t="mem"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h5M15 12h5M4 17h9M17 17h3"/></svg>Memorize</button><button data-t="saved"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4Z"/></svg>Saved</button></div></nav>
 <div id="load" role="status"><span id="lt">Loading the Bible</span><i></i></div>
 <div id="hint" hidden><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M4 22l6-6 6 6"/><path d="M4 13l6-6 6 6"/></svg>Swipe up for verses, right for the menu</div>
@@ -131,7 +127,7 @@ h3{margin:4px 4px 8px;font-size:15px;color:var(--dim);font-weight:600}
 #stop{width:100%;height:100%;border-radius:0;margin:0;background:var(--paper);align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px}#stop::backdrop{background:var(--paper)}
 #stop .hg{width:120px;height:120px;stroke-width:.9;margin-bottom:10px}#stop h2{margin:0;font:500 34px/1.1 var(--serif);letter-spacing:-.015em;text-wrap:balance}#stop p{margin:0;max-width:30ch;color:var(--dim);font-size:17px}#stop .txt{margin-top:18px}
 .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.seg button{min-height:44px;text-align:center;border:0;border-radius:12px;background:light-dark(#00000012,#ffffff1c);font-weight:500;padding:0}.seg [aria-pressed=true]{background:var(--tint);color:light-dark(#ffffff,#000000)}
-#wt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#collb.on svg{fill:light-dark(#00000033,#ffffff4d)}
+#wt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .two{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px}.two .big{font-size:24px}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 16px;padding:2px 16px}.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:var(--card);font-weight:500;white-space:nowrap}.chips .on{background:var(--tint);color:light-dark(#ffffff,#000000)}
 .line{display:flex;gap:8px;align-items:center;margin-bottom:16px}.line .fill{width:auto;margin:0;padding:0 18px;flex:none}.line input{flex:1}.line .txt{flex:none}
@@ -182,9 +178,9 @@ body.dopen #drawer .in{transform:none;opacity:1}
 <style>
 /* Native iPhone look: glass toolbars, floating tab bar, sheets with a grabber, inset lists. */
 .glass{background:light-dark(#ffffffa6,#30302e99);-webkit-backdrop-filter:blur(24px) saturate(1.7);backdrop-filter:blur(24px) saturate(1.7);box-shadow:inset 0 .5px 0 light-dark(#fffc,#ffffff38),inset 0 0 0 .5px light-dark(#ffffff80,#ffffff1c),0 8px 28px light-dark(#4a3d2426,#0006),0 1px 3px light-dark(#4a3d241f,#0005)}
-#where{display:flex;align-items:center;gap:12px;min-height:50px;padding:5px 18px 5px 20px;border-radius:25px;max-width:calc(100% - 118px)}.wh{display:block}#where svg{width:11px;flex:none;fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#where{display:flex;align-items:center;gap:12px;min-height:50px;padding:5px 18px 5px 20px;border-radius:25px;min-width:0}.wh{display:block;min-width:0}#where svg{width:11px;flex:none;fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #right{border-radius:25px;gap:0;padding:0 2px}#right .round,#time{width:48px;height:50px;min-height:50px;padding:0}#aa{font-size:17px}
-#acts{left:50%;right:auto;transform:translateX(-50%);gap:0;border-radius:25px;padding:0 4px;bottom:calc(var(--bot) + 92px)}#acts .round{width:52px}
+#acts{display:flex;flex:none;border-radius:25px;padding:0 4px}#acts .round{width:46px;height:50px}#vacts{margin-bottom:22px}#ws{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#vacts .on{color:var(--tint)}
 #tabs{width:min(420px,calc(100vw - 32px));padding:0;gap:10px;border-radius:0}#tabs::before{display:none}
 .bar{position:relative;display:flex;flex:1;padding:4px;border-radius:32px}.bar::before{content:"";position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/5);border-radius:28px;background:light-dark(#00000014,#ffffff1f);transform:translateX(calc(var(--i,0)*100%));transition:transform .55s var(--spring),opacity .2s}
 #tabs .bar button{font-size:11px;font-weight:600;min-height:54px;min-width:0}
@@ -209,7 +205,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:2
 <dialog id="chap" aria-labelledby="ct"><div class="dh"><i class="grab"></i><h2 id="ct"></h2><button data-x>Done</button></div><div class="body" id="cb"></div></dialog>
 <dialog id="note" class="short" aria-labelledby="nt"><div class="dh"><i class="grab"></i><h2 id="nt"></h2><button data-x>Cancel</button></div><div class="body"><textarea id="ntext" aria-label="Your note" placeholder="What stands out to you?" maxlength="5000"></textarea><button class="fill" id="nsave">Save note</button></div></dialog>
 <dialog id="coll" class="short" aria-labelledby="lh"><div class="dh"><i class="grab"></i><h2 id="lh">Collections</h2><button data-x>Done</button></div><div class="body"><p class="hint" id="lref" style="margin-top:0"></p><div id="lb"></div><form id="lf" class="line"><input id="lname" type="text" maxlength="40" placeholder="New collection" aria-label="New collection name" autocomplete="off"><button class="fill">Add</button></form></div></dialog>
-<dialog id="shr" class="short" aria-labelledby="shh"><div class="dh"><i class="grab"></i><h2 id="shh">Share</h2><button data-x>Done</button></div><div class="body"><canvas id="shc" width="1080" height="1350" aria-label="Verse image preview"></canvas><button class="fill" id="shimg">Share image</button><div style="height:18px"></div><div class="list"><button id="copy">Copy text</button><button id="memb">Memorize this verse</button></div></div></dialog>
+<dialog id="shr" class="short" aria-labelledby="shh"><div class="dh"><i class="grab"></i><h2 id="shh"></h2><button data-x>Done</button></div><div class="body"><div class="list" id="vacts"><button id="noteb">Write a note</button><button id="collb">Add to a collection</button><button id="ctx">Read the whole chapter</button><button id="memb">Memorize this verse</button><button id="copy">Copy text</button></div><h3>Share as an image</h3><canvas id="shc" width="1080" height="1350" aria-label="Verse image preview"></canvas><button class="fill" id="shimg">Share image</button><div class="list"><button id="copy">Copy text</button><button id="memb">Memorize this verse</button></div></div></dialog>
 <dialog id="mem" class="short" aria-labelledby="mh"><div class="dh"><i class="grab"></i><h2 id="mh"></h2><button data-x>Done</button></div><div class="body"><div class="seg" id="mmode" role="group" aria-label="Memorize mode"><button data-m="blanks">Blanks</button><button data-m="letters">Letters</button><button data-m="order">Order</button><button data-m="type">Type</button></div><p class="hint" id="msec" style="margin-bottom:0" hidden></p><p class="hint" id="mhint" aria-live="polite"></p><div class="line" id="mline"><input id="mtype" type="text" placeholder="First letter of each word" aria-label="First letter of each word" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></div><p id="mtext"></p><div class="fc" id="mchips"></div><div class="seg" id="mbtns" style="grid-template-columns:1fr 1fr"><button id="mhide">Hide more</button><button id="mshow">Show all</button></div><button class="fill" id="magain">Start over</button><button class="fill" id="mknow" hidden></button></div></dialog>
 <dialog id="rest" aria-labelledby="rsth"><div class="rfl" aria-hidden="true"></div><h2 id="rsth">A good place to stop</h2><p id="rstp"></p><button class="fill" id="rdone">Done for now</button><button class="txt" id="rkeep">Keep reading</button></dialog>
 <dialog id="stop" aria-labelledby="sth"><div id="sg"></div><h2 id="sth">Time to stop scrolling</h2><p id="stp"></p><button class="txt" id="more">5 more minutes</button></dialog>
@@ -337,7 +333,7 @@ async function shuffle(){if(spin)return;spin=true;const nap=t=>new Promise(r=>se
  feed.style.opacity='';feed.style.transform='';await nap(600);feed.classList.remove('back');spin=false}
 // One chapter is one day: the sun crosses the line from the first verse to the last.
 function sky(p){const u=$('sun');u.className=p>.97?'moon':'';u.style.left=3+p*94+'%';u.style.transform=`scale(${.85+Math.sin(p*Math.PI)*.4})`}
-function marks(){if(!ready)return;const m=S.m[item(cur).k];$('save').setAttribute('aria-pressed',!!m?.h);$('noteb').classList.toggle('on',!!m?.n);$('collb').classList.toggle('on',!!m?.c?.some(alive))}
+function marks(){if(!ready)return;const m=S.m[item(cur).k];$('save').setAttribute('aria-pressed',!!m?.h);$('noteb').textContent=m?.n?'Edit your note':'Write a note';$('noteb').classList.toggle('on',!!m?.n);$('collb').classList.toggle('on',!!m?.c?.some(alive))}
 function chrome(){arm();const x=item(cur),n=x.ch[2].length;
  if(mode==='read'){$('wt').textContent=BOOKS[x.ch[0]]+' '+x.ch[1];$('ws').textContent=`Verse ${x.v} of ${n}`;sky(n>1?(x.v-1)/(n-1):0);if(moved){S.place={r:x.k,t:Date.now()};touch('place')}}
  else{$('wt').textContent=S.c[topic]?.name||topic||'Discover';$('ws').textContent=topic?'Tap to change topic':'All topics, shuffled';sky((cur%12)/11)}
@@ -418,6 +414,7 @@ $('hlf').onsubmit=e=>{e.preventDefault();S.name=$('hln').value.trim();keep();goT
 $('lf').onsubmit=e=>{e.preventDefault();const n=$('lname').value.trim();if(!n)return;let id=colls().find(c=>S.c[c].name.toLowerCase()===n.toLowerCase());if(!id){id='c-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);S.c[id]={name:n,x:0,t:Date.now()};touch(id)}$('lname').value='';put(id,true)};
 
 $('save').onclick=()=>ready&&toggle();
+for(const b of['noteb','collb','ctx'])$(b).addEventListener('click',()=>$('shr').close(),true);
 const menu=on=>{document.body.classList.toggle('ui',on);S.ui=on?1:0;keep()};menu(S.ui!==0);
 let lt=0,one;feed.addEventListener('click',e=>{const n=Date.now();clearTimeout(one);if(!lt&&String(getSelection()))return;if(n-lt>=320)one=setTimeout(()=>menu(!document.body.classList.contains('ui')),325);if(ready&&n-lt<320){getSelection()?.removeAllRanges();burst(e.clientX,e.clientY);toggle(true);lt=0}else lt=n});
 $('copy').onclick=async()=>{if(!ready)return;const x=item(cur);try{await navigator.clipboard.writeText(`“${x.text}” ${x.ref} (${TAB})`);toast('Copied')}catch(e){toast('Copy is blocked here. Press and hold the verse.')}};
@@ -496,7 +493,7 @@ const fillVoices=()=>{if(!('speechSynthesis' in window))return;const v=speechSyn
 if('speechSynthesis' in window){fillVoices();speechSynthesis.addEventListener?.('voiceschanged',fillVoices)}
 $('vsel').onchange=()=>{S.voice=$('vsel').value;keep()};
 $('vtest').onclick=()=>{if(!('speechSynthesis' in window))return toast('Listening is not available here');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('The Lord is my shepherd; I shall not want.'),v=voice();if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)};
-$('moreb').onclick=()=>{if(!ready)return;drawCard();show('shr')};
+$('moreb').onclick=()=>{if(!ready)return;$('shh').textContent=item(cur).ref;drawCard();$('shr').querySelector('.body').scrollTop=0;show('shr')};
 $('shimg').onclick=()=>$('shc').toBlob(async b=>{const x=item(cur),f=new File([b],'lumen-'+x.ref.replace(/[^\w]+/g,'-')+'.png',{type:'image/png'});
  try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Image saved')},'image/png');
