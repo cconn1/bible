@@ -96,6 +96,7 @@ button,input,textarea{font:inherit;color:inherit}button{border:0;background:none
 <button id="say" class="round" aria-label="Listen" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.700 7.700 0 0 1 0 11"/></svg></button>
 <button id="moreb" class="round" aria-label="Share and more"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/></svg></button></div></header>
 
+<button id="edge" aria-label="Open the menu"></button>
 <nav id="tabs" aria-label="Sections"><div class="bar glass"><button data-t="home"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>Today</button><button data-t="read" aria-current="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 9h6M9 13h6"/></svg>Read</button><button data-t="disc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5Z"/></svg>Discover</button><button data-t="mem"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h5M15 12h5M4 17h9M17 17h3"/></svg>Memorize</button><button data-t="saved"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4Z"/></svg>Saved</button></div></nav>
 <div id="load" role="status"><span id="lt">Loading the Bible</span><i></i></div>
 <div id="hint" hidden><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M4 22l6-6 6 6"/><path d="M4 13l6-6 6 6"/></svg>Swipe up for verses, right for the menu</div>
@@ -152,6 +153,7 @@ body.dopen #drawer,body.ddrag #drawer{visibility:visible;transition-delay:0s}
 #drawer .in{height:100%;display:flex;flex-direction:column;padding:calc(var(--top) + 64px) 8px calc(var(--bot) + 26px) 14px;overflow-y:auto;transform:translateX(-36px);opacity:0;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .35s}
 body.dopen #drawer .in{transform:none;opacity:1}
 #drawer h2{margin:0 0 14px 14px;font-size:34px;font-weight:700;letter-spacing:-.025em;line-height:1.1}
+#edge{position:fixed;left:0;top:50%;width:24px;height:96px;margin-top:-48px;padding:0;touch-action:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}#edge::before{content:"";position:absolute;left:5px;top:26px;width:5px;height:44px;border-radius:3px;background:light-dark(#00000040,#ffffff59)}.ui #edge,.homeon #edge{opacity:1;visibility:visible}body.dopen #edge{visibility:hidden}
 #dfind{display:flex;align-items:center;gap:10px;width:100%;flex:none;min-height:50px;margin-bottom:12px;padding:0 16px;border-radius:25px;background:var(--card);color:var(--dim);font-size:17px;text-align:left}#dfind svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}#dfind:active{background:var(--line)}
 .mi{display:flex;align-items:center;gap:16px;width:100%;min-height:56px;padding:0 14px;border-radius:18px;font-size:20px;font-weight:500;text-align:left;letter-spacing:-.01em;transition:background-color .15s}
 .mi svg{width:26px;height:26px;fill:none;stroke:var(--tint);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.mi:active{background:light-dark(#0000000f,#ffffff14)}
@@ -409,7 +411,7 @@ function put(id,on){const o=S.m[ck]||{h:0,n:''},c=(o.c||[]).filter(x=>x!==id);if
 $('collb').onclick=()=>{if(!ready)return;const x=item(cur);ck=x.k;$('lref').textContent=`Add ${x.ref} to a collection. This also saves the verse.`;$('lname').value='';drawColl();show('coll')};
 // Asked once on first open: S.name is undefined until answered, '' if skipped.
 $('myname').onclick=()=>{$('hln').value=S.name||'';$('hello').querySelector('[data-x]').textContent='Cancel';close();show('hello')};
-$('hello').addEventListener('close',()=>{S.name??='';keep()});
+$('hello').addEventListener('close',()=>{S.name??='';keep();setTimeout(peek,700)});
 $('hlf').onsubmit=e=>{e.preventDefault();S.name=$('hln').value.trim();keep();goTab('home')};
 $('lf').onsubmit=e=>{e.preventDefault();const n=$('lname').value.trim();if(!n)return;let id=colls().find(c=>S.c[c].name.toLowerCase()===n.toLowerCase());if(!id){id='c-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);S.c[id]={name:n,x:0,t:Date.now()};touch(id)}$('lname').value='';put(id,true)};
 
@@ -448,14 +450,19 @@ const clearDrag=()=>{for(const[e,p]of[[scr,['transition','transform','borderRadi
 function setDrawer(on){isOpen=on;clearDrag();document.body.classList.toggle('dopen',on);scr.classList.toggle('open',on);drw.toggleAttribute('inert',!on);
  if(on){newDay();$('dfoot').textContent=`${Math.ceil(left()/60)} min left in this sitting. ${S.n.toLocaleString()} ${S.n===1?'verse':'verses'} today.`}else if(drw.contains(document.activeElement))document.activeElement.blur()}
 const paint=a=>{pr=a;document.body.classList.add('ddrag');scr.style.transition='none';scr.style.transform=`translateX(${a*W()}px) scale(${1-.07*a})`;scr.style.borderRadius=a*34+'px';scr.style.boxShadow=`0 0 60px rgba(0,0,0,${.3*a})`;inn.style.transition='none';inn.style.transform=`translateX(${(a-1)*36}px)`;inn.style.opacity=a};
-addEventListener('touchstart',e=>{const p=e.touches[0];axis='';sw=ready&&!spin&&e.touches.length===1&&!document.querySelector('dialog[open]')&&!e.target.closest('input,.chips')&&(isOpen||p.clientX>24&&p.clientX<innerWidth-24&&e.target.closest('#screen'))?{x:p.clientX,y:p.clientY,t:Date.now(),dx:0}:null},{passive:true,capture:true});
+addEventListener('touchstart',e=>{const p=e.touches[0];axis='';sw=ready&&!spin&&e.touches.length===1&&!document.querySelector('dialog[open]')&&!e.target.closest('input,.chips')&&(isOpen||e.target.id==='edge'||p.clientX>24&&p.clientX<innerWidth-24&&e.target.closest('#screen'))?{x:p.clientX,y:p.clientY,t:Date.now(),dx:0}:null},{passive:true,capture:true});
 addEventListener('touchmove',e=>{if(!sw)return;const p=e.touches[0],dx=p.clientX-sw.x,dy=p.clientY-sw.y;
  if(!axis){if(Math.hypot(dx,dy)<9)return;axis=Math.abs(dx)>Math.abs(dy)*1.3?'x':'y'}
  if(axis!=='x'){sw=null;return}
  sw.dx=dx;unhint(false);paint(Math.max(0,Math.min(1,((isOpen?W():0)+dx)/W())))},{passive:true,capture:true});
 const drop=ok=>{if(!sw||axis!=='x'){sw=null;return}const{dx,t}=sw;sw=null;const v=dx/Math.max(1,Date.now()-t);let on=isOpen?pr>.65:pr>.35;if(Math.abs(v)>.4)on=v>0;setDrawer(ok?on:isOpen)};
 addEventListener('touchend',()=>drop(true),true);addEventListener('touchcancel',()=>drop(false),true);
-$('shade').onclick=()=>setDrawer(false);
+$('shade').onclick=()=>setDrawer(false);$('edge').onclick=()=>ready&&setDrawer(true);
+// First three opens: slide the screen aside for a moment so people see the menu is there. Any touch cancels it.
+function peek(){if(calm()||isOpen||(S.pk||0)>2||document.querySelector('dialog[open]'))return;S.pk=(S.pk||0)+1;keep();document.body.classList.add('ddrag');
+ const t={duration:1500,easing:'ease-in-out'},a=scr.animate([{transform:'none',borderRadius:0},{transform:'translateX(84px) scale(.98)',borderRadius:'24px',offset:.4},{transform:'translateX(84px) scale(.98)',borderRadius:'24px',offset:.6},{transform:'none',borderRadius:0}],t),
+  b=inn.animate([{opacity:0,transform:'none'},{opacity:1,transform:'none',offset:.4},{opacity:1,transform:'none',offset:.6},{opacity:0,transform:'none'}],t),stop=()=>{a.cancel();b.cancel()};
+ addEventListener('pointerdown',stop,{once:true,capture:true});a.onfinish=a.oncancel=()=>{removeEventListener('pointerdown',stop,true);if(!(sw&&axis==='x'))document.body.classList.remove('ddrag')}}
 addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;if(e.key==='Escape'||e.key==='ArrowLeft'&&isOpen)setDrawer(false);else if(e.key==='ArrowRight'&&ready&&!isOpen)setDrawer(true)});
 addEventListener('keydown',e=>{if(e.key==='Tab')menu(true)},true);
 addEventListener('keydown',e=>{if(!ready||isOpen||document.querySelector('dialog[open]')||e.target.closest('button')&&e.key===' ')return;const d={ArrowDown:1,' ':1,PageDown:1,j:1,ArrowUp:-1,PageUp:-1,k:-1}[e.key];if(d){e.preventDefault();feed.scrollTo({top:(cur-start+d)*H,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
@@ -628,7 +635,7 @@ function drawHome(){newDay();const v=votd(),k=v?.k,kids=[el('p','hd',new Date().
  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('lt').textContent=`Loading the Bible, ${(n/1e6).toFixed(1)} MB`;$('load').style.setProperty('--p',Math.min(100,n/(TR==='web'?4109502:3958556)*100)+'%')}
  C=JSON.parse(await new Blob(parts).text());if(TR==='web')C.forEach(c=>{c[2]=c[2].map((t,j)=>{if(t.includes('{')){RED[c[0]+'-'+c[1]+'-'+(j+1)]=t;return t.replace(/[{}]/g,'')}return t})});
  C.forEach((c,i)=>{ci[c[0]+'-'+c[1]]=i;c[2].forEach((t,j)=>{if(t){at[c[0]+'-'+c[1]+'-'+(j+1)]=V.length;V.push([i,j+1])}})});
- ready=true;$('load').hidden=true;open(at[S.place.r]??0);tab('read');{const t=ds(new Date());if(S.seen!==t){S.seen=t;keep();goTab('home')}}lastH=feed.clientHeight;ro.observe(feed);if(!S.hint2){$('hint').hidden=false;feed.classList.add('nudge')}if(S.name==null)show('hello');cloud()
+ ready=true;$('load').hidden=true;open(at[S.place.r]??0);tab('read');{const t=ds(new Date());if(S.seen!==t){S.seen=t;keep();goTab('home')}}lastH=feed.clientHeight;ro.observe(feed);if(!S.hint2){$('hint').hidden=false;feed.classList.add('nudge')}if(S.name==null)show('hello');else setTimeout(peek,900);cloud()
 }catch(e){$('lt').textContent='The text did not load. Check your connection and reopen this page.'}})();
 }
 </script></body></html>
